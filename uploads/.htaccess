@@ -1,0 +1,4 @@
+# Prevent direct execution of PHP in uploads
+<FilesMatch "\.php$">
+    Deny from all
+</FilesMatch>
