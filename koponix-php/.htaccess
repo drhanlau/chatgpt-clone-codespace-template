@@ -1,0 +1,22 @@
+# ── Block sensitive files ──────────────────────────────────────
+<FilesMatch "^\.env|setup\.php|composer\.json|composer\.lock|package\.json">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# ── Security headers ───────────────────────────────────────────
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ── Hide PHP errors from public ────────────────────────────────
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+</IfModule>
+
+# ── Prevent directory listing ──────────────────────────────────
+Options -Indexes

@@ -1,0 +1,19 @@
+# ── Secrets ──────────────────────────────────────────────────
+koponix-php/.env
+.streamlit/secrets.toml
+
+# ── Uploaded files (not tracked, lives on server) ────────────
+koponix-php/uploads/sellers/
+koponix-php/uploads/avatars/
+
+# ── One-run setup flag (server-side only) ────────────────────
+koponix-php/.setup_done
+
+# ── OS / editor ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+__pycache__/
+*.pyc
